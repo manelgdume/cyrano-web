@@ -1,7 +1,6 @@
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { AppShot } from "./_components/app-shot";
-import { Download } from "./_components/download";
 import { Faq } from "./_components/faq";
 import { Footer, Header } from "./_components/frame";
 import { Stars } from "./_components/stars";
@@ -14,6 +13,7 @@ import roses from "./_images/roses.png";
 import seal from "./_images/seal.png";
 import sword from "./_images/sword.png";
 import voyage from "./_images/voyage.png";
+import { DOWNLOAD_URL, REPO_URL } from "./site";
 
 export default function Home() {
   return (
@@ -48,7 +48,7 @@ function Hero() {
           Cyrano is a desktop app for running several coding agents at once, each on its own branch, with the models you
           choose.
         </p>
-        <Download />
+        <Links />
       </div>
       <div className="page relative mt-28 sm:mt-44 lg:mt-52">
         <AppShot alt="Cyrano with seven sessions in two projects. The open one is adding retries to webhooks: it has asked two subagents, edited files and run the tests." />
@@ -77,6 +77,25 @@ function Landscape({
   );
 }
 
+function Links() {
+  return (
+    <div className="mt-7 flex flex-wrap justify-center gap-2.5">
+      <a
+        href={DOWNLOAD_URL}
+        className="rounded-full bg-primary px-5 py-3 font-medium text-primary-foreground transition-colors hover:bg-white"
+      >
+        Download
+      </a>
+      <a
+        href={REPO_URL}
+        className="rounded-full border border-stem bg-background/60 px-5 py-3 font-medium transition-colors hover:border-subtle"
+      >
+        View on GitHub
+      </a>
+    </div>
+  );
+}
+
 /** The same Moon without the app over it. Its ground darkens until row 334 of the picture, where it is the color of the footer. */
 function CallToAction() {
   return (
@@ -87,7 +106,7 @@ function CallToAction() {
           Keep the signature.
         </h2>
         <p className="mx-auto mt-5 max-w-[35rem] text-lead text-soft">Free, open source, and yours to run.</p>
-        <Download />
+        <Links />
       </div>
     </Landscape>
   );

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { REPO_URL } from "../site";
+import { DOWNLOAD_URL, REPO_URL } from "../site";
 import { Logo } from "./logo";
 
 export function Header() {
@@ -26,12 +26,12 @@ export function Header() {
             GitHub
           </NavLink>
         </nav>
-        <Link
-          href="/#download"
+        <a
+          href={DOWNLOAD_URL}
           className="rounded-full bg-primary px-4 py-2 text-[0.9375rem] font-medium text-primary-foreground transition-colors hover:bg-white"
         >
           Download
-        </Link>
+        </a>
       </div>
     </header>
   );
