@@ -1,3 +1,3 @@
-// Placeholders: neither the repository nor its first release is public yet.
-export const REPO_URL = "https://github.com/cyrano-app/cyrano";
+// The repository has no release yet: until the first one, the download opens an empty list.
+export const REPO_URL = "https://github.com/manelgdume/cyrano-desktop";
 export const DOWNLOAD_URL = `${REPO_URL}/releases/latest`;
