@@ -1,20 +1,55 @@
 export const metadata = {
   title: "Install",
-  description: "There is no release yet, so for now you run Cyrano from its source.",
+  description: "Install Cyrano on Windows, macOS or Linux, or run it from its source.",
 };
 
 # {metadata.title}
 
 <Lead>{metadata.description}</Lead>
 
-## What you need
+## With the installer
+
+The installers are not signed by a known developer, so your system may stop them the first time. Their SHA-256 are in the [release](https://github.com/manelgdume/cyrano-desktop/releases/latest), in `SHA256SUMS`, if you want to check them first.
+
+Cyrano works with [Git](https://git-scm.com/downloads), so you need it too. The [GitHub CLI](https://cli.github.com) is only for pull requests.
+
+### Windows
+
+[Download the installer](https://github.com/manelgdume/cyrano-desktop/releases/latest/download/Cyrano-setup-x64.exe) and open it. It installs the app only for you, so it needs no administrator.
+
+If Windows says that it protected your PC, choose **More info** and then **Run anyway**.
+
+### macOS
+
+[Download the disk image](https://github.com/manelgdume/cyrano-desktop/releases/latest/download/Cyrano-macos.dmg), open it and drag Cyrano to **Applications**. It is for Macs with Apple silicon and with Intel.
+
+The first time, macOS does not open the app. Go to **System Settings › Privacy & Security** and choose **Open Anyway**.
+
+### Linux
+
+On Debian 12, Ubuntu 22.04 and later, [download the `.deb` package](https://github.com/manelgdume/cyrano-desktop/releases/latest/download/Cyrano-linux-x64.deb) and install it, which also brings Git:
+
+```sh
+sudo apt install ./Cyrano-linux-x64.deb
+```
+
+On the others, [download the AppImage](https://github.com/manelgdume/cyrano-desktop/releases/latest/download/Cyrano-linux-x64.AppImage), let it run and open it:
+
+```sh
+chmod +x Cyrano-linux-x64.AppImage
+./Cyrano-linux-x64.AppImage
+```
+
+## From the source
+
+### What you need
 
 - What [Tauri needs](https://v2.tauri.app/start/prerequisites/) on your system, with [Rust](https://rustup.rs).
 - [Node.js](https://nodejs.org) 22 and [pnpm](https://pnpm.io/installation) 12.
 - [Git](https://git-scm.com/downloads).
 - The [GitHub CLI](https://cli.github.com), only if you want to see and open pull requests from the app.
 
-### On Windows
+### Prepare Windows
 
 Install the [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the option **Desktop development with C++**, and then Rust:
 
@@ -22,7 +57,7 @@ Install the [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visua
 winget install --id Rustlang.Rustup
 ```
 
-### On macOS
+### Prepare macOS
 
 Install the command line tools of Xcode, which also bring Git:
 
@@ -36,7 +71,7 @@ When its window says that it has finished, install Rust:
 curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
 ```
 
-### On Linux
+### Prepare Linux
 
 Install [the packages of your distribution](https://v2.tauri.app/start/prerequisites/#linux), and then Rust:
 
@@ -46,7 +81,7 @@ curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
 
 On the three of them, the version of Rust that the project uses installs itself the first time. Open a new terminal before you go on.
 
-## Run it
+### Run it
 
 Get the source from the repository, open a terminal in its folder and run this, on any system:
 
@@ -57,7 +92,7 @@ pnpm dev
 
 The first start takes a while, because it compiles the whole app.
 
-## Make an installer
+### Make an installer
 
 ```sh
 pnpm build

@@ -37,7 +37,7 @@ const QUESTIONS: { id?: string; question: string; answer: ReactNode }[] = [
   {
     question: "Which systems does it run on?",
     answer:
-      "It is in early development, on Windows. The code covers macOS and Linux too, but it hasn’t been tried there yet.",
+      "Windows, macOS and Linux. It is in early development, on Windows: on the other two, the only thing checked is that it starts.",
   },
   {
     question: "Why the name? And why the Moon?",
