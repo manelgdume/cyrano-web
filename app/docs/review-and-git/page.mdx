@@ -1,0 +1,52 @@
+export const metadata = {
+  title: "Review and git",
+  description: "Read what the agent changed, correct it and use git without leaving the app.",
+};
+
+import review from "../_images/review.png";
+import changes from "../_images/changes.png";
+import menu from "../_images/git-menu.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+## See the changes
+
+<Shortcut>J</Shortcut> opens the side panel. Its **Changes** tab has the files that are different in the session you are
+looking at. Click one to see it line by line.
+
+<Shot src={review} alt="A file with its removed lines in red and its new lines in green." />
+
+To correct something yourself, choose **Edit** in the file. What you write is saved as you type.
+
+The **Files** tab shows every file of the repository, not only what changed.
+
+## Commit
+
+<Shot src={changes} alt="The changes panel: the branch, the box for the commit message and four changed files." />
+
+1. Stage the files with **+**. If you stage none, the commit takes all of them.
+2. Write the message.
+3. Press <Shortcut>Enter</Shortcut>, or **Commit**.
+
+The arrow beside the button has the other ways to do it: commit and push, commit and sync, amend the last commit or undo it.
+
+**Discard** brings a file back to how it was before the changes you have not staged. It can't be undone.
+
+## Open a pull request
+
+**Create pull request** pushes the branch and opens it on GitHub, against the default branch of the repository. It needs the [GitHub CLI](https://cli.github.com) with your account in it: run `gh auth login` once.
+
+## The rest of git
+
+The menu **…** of the panel has what you would otherwise do in a terminal: pull, push, fetch, merge, rebase, branches, remotes, stashes, tags and worktrees.
+
+<Shot src={menu} alt="The menu of source control, with commit, branches, remotes, stashes, tags and worktrees." />
+
+- Below the changes there is a **graph** of the last commits.
+- **Show git output** lists the git commands that the app has run and what they answered.
+
+## When there are conflicts
+
+If a merge, a rebase or a pull finds conflicts, the panel says which operation is in progress and marks the files with **!**. Resolve them, stage them and choose **Continue**. **Abort** leaves everything as it was before.

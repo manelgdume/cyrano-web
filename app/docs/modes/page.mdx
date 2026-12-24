@@ -1,0 +1,50 @@
+export const metadata = {
+  title: "Modes",
+  description: "The mode says what an agent may do: change the code, answer a question or propose a plan.",
+};
+
+import modes from "../_images/modes.png";
+import plan from "../_images/plan.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+Pick it below the prompt, or press <Keys>Shift Tab</Keys> to go to the next one. You can change it in the middle of a session.
+
+<Shot src={modes} alt="The menu of modes: Agent, Ask and Plan, each with what it does." />
+
+|                                     | Agent           | Ask             | Plan            |
+| ----------------------------------- | --------------- | --------------- | --------------- |
+| Reads and searches                  | Yes             | Yes             | Yes             |
+| Changes files                       | If you allow it | No              | No              |
+| Runs commands and plugin tools      | If you allow it | If you allow it | If you allow it |
+| Starts [subagents](/docs/subagents) | To read or edit | Only to read    | Only to read    |
+
+## Agent
+
+It makes the change you ask for, checks it when it can and tells you what it did.
+
+## Ask
+
+It investigates and answers, with the files and lines behind the answer. The tools that edit files are not there at all.
+
+## Plan
+
+It reads the code involved and presents a plan: the goal, the steps with their files, and how to check the result.
+
+<Shot src={plan} alt="A plan with its goal and four steps, and below it the buttons Revise and Run in agent mode." />
+
+- **Run in agent mode** starts the work.
+- **Revise** lets you say what should change. The agent writes the whole plan again, and the earlier one stays above.
+
+## Commands in ask and plan
+
+In these two modes a command always needs your approval or a rule of the [allowlist](/docs/permissions#the-allowlist), even if you chose **Never ask**.
+
+<Callout kind="warning">
+  A command can change files, whatever the mode. The agent is told to use them only to look, but you are the one who
+  decides: read a command before you allow it.
+</Callout>
+
+You can also change what each mode says to the model, in [System prompts](/docs/system-prompts).

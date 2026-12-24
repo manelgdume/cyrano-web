@@ -1,0 +1,37 @@
+export const metadata = {
+  title: "Local models",
+  description: "Run agents with the models on your computer. There is no key, no cost and your code stays with you.",
+};
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+## Ollama
+
+1. Install [Ollama](https://ollama.com) and download a model that can use tools, for example `ollama pull qwen3-coder:30b`.
+2. In **Settings › Models**, choose **Scan local servers**.
+
+Cyrano looks for it at `http://localhost:11434`. It asks for a context window of up to 32,768 tokens, because the memory a model needs grows with it. If you start Ollama with a larger `OLLAMA_CONTEXT_LENGTH`, the app uses that one.
+
+## LM Studio
+
+1. In [LM Studio](https://lmstudio.ai), download a model and start its server.
+2. In **Settings › Models**, choose **Scan local servers**.
+
+Cyrano looks for it at `http://localhost:1234`. The context window is the one you set in LM Studio when you load the model.
+
+## Any other server
+
+vLLM, the server of llama.cpp, LocalAI or any other that has `/v1/chat/completions`: choose **Add provider › OpenAI-compatible endpoint** and give its name and its URL, such as `http://localhost:8000/v1`. The key is optional.
+
+## Which model to choose
+
+- It has to be able to **use tools**. Without them an agent can't read your files.
+- An agent needs a **large context**. If the window is small, it forgets the start of the task.
+- Start with small tasks, and in ask mode, to see what the model can do.
+
+<Callout>
+  Several agents at once ask the same server for answers. If your computer can't keep up, lower **Parallel agents** in
+  **Settings › Agents**.
+</Callout>

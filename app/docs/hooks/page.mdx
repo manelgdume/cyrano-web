@@ -1,0 +1,101 @@
+export const metadata = {
+  title: "Hooks",
+  description: "Your own commands, run when an agent starts, uses a tool, needs you or finishes.",
+};
+
+import hooks from "../_images/hooks.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+A hook always runs, whatever the model decides. Use it for what can't be left to chance: to stop a push, format a file or let you know that an agent has finished.
+
+<Shot src={hooks} alt="The form to add a hook: its name, the command, when it runs and for which tools." />
+
+## Add one
+
+In **Plugins › Hooks** you can install one of these, or choose **Add your own**:
+
+- **Protect main branch** stops a push from `main` or `master`.
+- **Protect .env files** stops the file tools from reading or changing them. A command can still read them.
+- **Format with Prettier** formats each file the agent changes.
+- **Sound when it finishes** and **Sound when it needs you**, on Windows and macOS.
+
+The command runs in PowerShell on Windows and in your shell on macOS and Linux, in the folder where the agent works.
+
+## When it can run
+
+| When                        | `CYRANO_EVENT`         | Time limit |
+| --------------------------- | ---------------------- | ---------- |
+| When an agent starts        | `run_started`          | 5 minutes  |
+| Before a tool runs          | `pre_tool_use`         | 30 seconds |
+| After a tool runs           | `post_tool_use`        | 30 seconds |
+| When a tool fails           | `tool_failed`          | 30 seconds |
+| When it needs your approval | `permission_requested` | 30 seconds |
+| When an agent finishes      | `run_ended`            | 5 minutes  |
+
+An agent starts and finishes with each prompt, not once in each session.
+
+Only **Before a tool runs** can stop something: if the command ends with a code other than zero, the tool does not run, and the agent reads what the command wrote. In the others, a failure only goes to the log.
+
+## For some tools
+
+A hook about a tool can be only for some [tools](/docs/tools), and only when the command or the file has a text:
+
+- `git push` matches any command with those words.
+- With `*` it has to match the whole of it: `*.ts` is any file that ends in `.ts`.
+
+For the tools of an MCP server, use its name and `*`: `mcp__github__*`.
+
+## What the command knows
+
+| Variable             | What it has                                  |
+| -------------------- | -------------------------------------------- |
+| `CYRANO_EVENT`       | What has happened, as in the table above     |
+| `CYRANO_SESSION_ID`  | The session                                  |
+| `CYRANO_PROJECT_ID`  | The project                                  |
+| `CYRANO_TOOL`        | The name of the tool, such as `edit_file`    |
+| `CYRANO_TOOL_TARGET` | The command it runs, or the path of the file |
+| `CYRANO_TOOL_INPUT`  | Everything the tool was called with, as JSON |
+| `CYRANO_RUN_END`     | Only in `run_ended`: how it ended            |
+
+In PowerShell they are read as `$env:CYRANO_TOOL`, and in a shell of macOS or Linux as `$CYRANO_TOOL`.
+
+`CYRANO_RUN_END` is one of `replied`, `ready_for_review`, `plan_presented`, `step_limit`, `output_limit`, `declined`, `stopped`, `interrupted` or `failed`.
+
+## Examples
+
+### Prepare the files
+
+A new worktree does not have what git ignores. Run one of these **when an agent starts**. To install the packages, on any system:
+
+```sh
+pnpm install --prefer-offline
+```
+
+To copy the `.env` of the project, on Windows:
+
+```powershell
+Copy-Item "$(git rev-parse --path-format=absolute --git-common-dir)/../.env" .env
+```
+
+On macOS and Linux:
+
+```sh
+cp "$(git rev-parse --path-format=absolute --git-common-dir)/../.env" .env
+```
+
+### Keep a folder as it is
+
+**Before a tool runs**, for `edit_file` and `write_file`, only if the file has `migrations/`. On Windows:
+
+```powershell
+[Console]::Error.WriteLine('Migrations are written by hand. Ask the user.'); exit 1
+```
+
+On macOS and Linux:
+
+```sh
+echo 'Migrations are written by hand. Ask the user.' >&2; exit 1
+```

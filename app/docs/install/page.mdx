@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Install",
+  description: "There is no release yet, so for now you run Cyrano from its source.",
+};
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+## What you need
+
+- What [Tauri needs](https://v2.tauri.app/start/prerequisites/) on your system, with [Rust](https://rustup.rs).
+- [Node.js](https://nodejs.org) 22 and [pnpm](https://pnpm.io/installation) 12.
+- [Git](https://git-scm.com/downloads).
+- The [GitHub CLI](https://cli.github.com), only if you want to see and open pull requests from the app.
+
+### On Windows
+
+Install the [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the option **Desktop development with C++**, and then Rust:
+
+```powershell
+winget install --id Rustlang.Rustup
+```
+
+### On macOS
+
+Install the command line tools of Xcode, which also bring Git:
+
+```sh
+xcode-select --install
+```
+
+When its window says that it has finished, install Rust:
+
+```sh
+curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
+```
+
+### On Linux
+
+Install [the packages of your distribution](https://v2.tauri.app/start/prerequisites/#linux), and then Rust:
+
+```sh
+curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
+```
+
+On the three of them, the version of Rust that the project uses installs itself the first time. Open a new terminal before you go on.
+
+## Run it
+
+Get the source from the repository, open a terminal in its folder and run this, on any system:
+
+```sh
+pnpm install
+pnpm dev
+```
+
+The first start takes a while, because it compiles the whole app.
+
+## Make an installer
+
+```sh
+pnpm build
+```
+
+It makes the installer for the system you are on, such as a `.dmg` on macOS, and leaves it in `target/release/bundle`.
+
+## Where Cyrano keeps its files
+
+|         | Sessions, settings and worktrees               | Log                                  |
+| ------- | ---------------------------------------------- | ------------------------------------ |
+| Windows | `%APPDATA%\dev.cyrano.app`                     | `%LOCALAPPDATA%\dev.cyrano.app\logs` |
+| macOS   | `~/Library/Application Support/dev.cyrano.app` | `~/Library/Logs/dev.cyrano.app`      |
+| Linux   | `~/.local/share/dev.cyrano.app`                | `~/.local/share/dev.cyrano.app/logs` |
+
+Your API keys are not in those folders. They are in the [keychain of your system](/docs/your-data).
+
+To open the folder of the log on Windows, in PowerShell:
+
+```powershell
+explorer "$env:LOCALAPPDATA\dev.cyrano.app\logs"
+```
+
+On macOS:
+
+```sh
+open ~/Library/Logs/dev.cyrano.app
+```
+
+On Linux:
+
+```sh
+xdg-open ~/.local/share/dev.cyrano.app/logs
+```

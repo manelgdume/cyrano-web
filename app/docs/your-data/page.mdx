@@ -1,0 +1,35 @@
+export const metadata = {
+  title: "Your data",
+  description: "What stays on your computer, what leaves it and where it goes.",
+};
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+Cyrano has no account and no telemetry. Your sessions, settings and worktrees are in [a folder on your computer](/docs/install#where-cyrano-keeps-its-files).
+
+## What leaves your computer
+
+| What                                   | Where it goes                                                         | When                                                       |
+| -------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Your prompts and what the agent reads  | The provider of the model of that session                             | While an agent works                                       |
+| What a plugin needs                    | The MCP servers you install                                           | When an agent uses them                                    |
+| Your commits                           | Your git remotes                                                      | When you push or sync, or when a command you allow does it |
+| What you type in the search of plugins | The [official MCP registry](https://registry.modelcontextprotocol.io) | When you search there                                      |
+| A download of a skill                  | Its git repository                                                    | When you import or update it                               |
+| A download of prices                   | [models.dev](https://models.dev)                                      | At most once a day. It says nothing about you              |
+
+With a [local model](/docs/local-models), your prompts and your code don't leave your computer.
+
+## Your keys
+
+API keys and the secrets of plugins are in the keychain of your system: Credential Manager on Windows, Keychain on macOS and the Secret Service on Linux. Each key is sent only to its provider.
+
+## The log
+
+The app writes a log for each day and keeps the last seven. It can have paths, commands and server addresses, so look through it before you share it.
+
+## Report a vulnerability
+
+Please don't open a public issue. Use **Report a vulnerability** in the **Security** tab of the repository on GitHub, and say how to reproduce it.

@@ -1,0 +1,63 @@
+export const metadata = {
+  title: "Quick start",
+  description: "From an empty app to your first commit made with an agent.",
+};
+
+import home from "../_images/home.png";
+import models from "../_images/models.png";
+import permission from "../_images/permission.png";
+import changes from "../_images/changes.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+## 1. Connect a model
+
+Open **Settings** with <Shortcut>,</Shortcut> and go to **Models**. Choose **Add provider**, pick one and paste its API key.
+
+If you use Ollama or LM Studio, start it and choose **Scan local servers**: there is no key to add.
+
+<Shot
+  src={models}
+  alt="The models section of the settings, with three providers, two local servers and the list of models."
+/>
+
+## 2. Open a project
+
+Choose **Open folder…** and pick the folder of a repository. Or choose **Clone a repository…** and give its address.
+
+A folder without git works too, but there the agents share your files, and there are no changes to review or files to rewind.
+
+## 3. Describe a task
+
+Write what you want in the box and press <Keys>Enter</Keys>. Below the text you choose:
+
+- the [mode](/docs/modes): _Agent_ changes files, _Ask_ answers and _Plan_ proposes;
+- the [model](/docs/models) and how hard it thinks;
+- the branch the agent starts from.
+
+<Shot src={home} alt="The start screen, with a box to describe a task and the mode, model and branch below it." />
+
+## 4. Answer its questions
+
+The agent reads the project on its own. When it wants to edit a file or run a command, it asks:
+
+<Shot
+  src={permission}
+  alt="A request for permission to run a command, with the buttons Allow, Always allow and Deny."
+/>
+
+- **Allow** says yes to this one.
+- **Always allow** also adds it to the [allowlist](/docs/permissions#the-allowlist), so it never asks for it again.
+- **Deny** says no, and the agent carries on without it.
+
+You don't have to wait: start another task with <Shortcut>N</Shortcut>. The **Inbox** shows the agents that need you.
+
+## 5. Review and commit
+
+When it finishes, open the changes panel with <Shortcut>J</Shortcut>. Click a file to see what changed in it, stage what you like, write a message and choose **Commit**.
+
+<Shot src={changes} alt="The changes panel: the branch, the box for the commit message and four changed files." />
+
+The commit goes to the branch of the agent. From there you can [push it, open a pull request or merge it](/docs/review-and-git).

@@ -1,0 +1,51 @@
+export const metadata = {
+  title: "Introduction",
+  description:
+    "Cyrano is a desktop app for running several coding agents at once, each on its own branch, with the models you choose.",
+};
+
+import session from "./_images/session.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+You describe a task, an agent does it in a copy of your repository, and nothing reaches your branch until you bring it there. While one agent works you can start another.
+
+<Shot
+  src={session}
+  alt="Cyrano with the list of sessions on the left, a conversation with an agent in the middle and the files it changed on the right."
+>
+  The sessions, the conversation and the changes of the agent.
+</Shot>
+
+## What you can do
+
+- **Run agents in parallel.** Each [session](/docs/sessions) has its own git worktree and branch.
+- **Decide what runs.** Edits, commands and plugin tools wait for [your permission](/docs/permissions).
+- **Ask, plan or change.** Three [modes](/docs/modes) say how far an agent can go.
+- **Review and commit.** Read the changes, edit them and use [git](/docs/review-and-git) in the same window.
+- **Go back.** [Rewind](/docs/rewind-and-fork) to an earlier prompt, files included.
+- **Use your models.** With your own [API keys](/docs/models), or on [your computer](/docs/local-models).
+- **Add tools.** [MCP servers](/docs/mcp-servers), [skills](/docs/skills) and [hooks](/docs/hooks).
+
+## Before you start
+
+<Callout kind="warning">
+  An agent runs commands on your computer with your own permissions, and there is no sandbox. Read
+  [Permissions](/docs/permissions) before you let one work without asking.
+</Callout>
+
+Cyrano is in early development. It is developed on Windows. The code covers macOS and Linux too, but the app has not been tried there.
+
+## Some words
+
+| Word     | What it is                                                                           |
+| -------- | ------------------------------------------------------------------------------------ |
+| Project  | A folder on your computer, usually a git repository.                                 |
+| Session  | A conversation with an agent in a project.                                           |
+| Agent    | The model at work: it reads, edits and runs commands until it finishes or needs you. |
+| Worktree | A second copy of the files of a repository, on another branch. Git makes it.         |
+| Subagent | An agent that another agent starts for a part of its work.                           |
+
+Next: [install Cyrano](/docs/install), then follow the [quick start](/docs/quick-start).

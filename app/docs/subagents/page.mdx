@@ -1,0 +1,32 @@
+export const metadata = {
+  title: "Subagents",
+  description: "An agent can hand part of its work to others, and it gets back only their reports.",
+};
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+It helps with work that needs a lot of reading. The subagent reads forty files and gives back ten lines, so the conversation of the first agent stays short.
+
+The agent decides when to use them. You can also ask for it: _"Use subagents to find every place that calls this API."_
+
+## Read or edit
+
+| Access | What it can do                                         | How many at once |
+| ------ | ------------------------------------------------------ | ---------------- |
+| Read   | Read and search files, and read [skills](/docs/skills) | Up to 4          |
+| Edit   | What an agent does, with your permission               | 1                |
+
+One that edits works alone, because all of them share the files of the agent that started them.
+
+## How they work
+
+- They use the same model, with the same options, as the agent that started them.
+- They know only what they are told in their task. They don't see your conversation.
+- They can't ask you anything, or start other subagents.
+- What they want permission for is shown in the session of their agent, with the name of the subagent.
+- What they spend counts in the [usage](/docs/usage) of that session.
+- They stop when you stop their agent.
+
+In ask and plan modes a subagent can only read.

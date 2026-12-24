@@ -1,0 +1,56 @@
+export const metadata = {
+  title: "Models and providers",
+  description: "Connect the providers you already use, with your own keys, and pick a model for each session.",
+};
+
+import models from "../_images/models.png";
+import picker from "../_images/model-menu.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+## Add a provider
+
+In **Settings › Models**, choose **Add provider** and paste an API key. You pay your provider directly.
+
+| Provider                                  | Models                                          |
+| ----------------------------------------- | ----------------------------------------------- |
+| [Anthropic](https://platform.claude.com)  | Claude                                          |
+| [OpenAI](https://platform.openai.com)     | GPT and the o series                            |
+| [Google](https://aistudio.google.com)     | Gemini                                          |
+| [xAI](https://console.x.ai)               | Grok                                            |
+| [DeepSeek](https://platform.deepseek.com) | DeepSeek                                        |
+| [OpenRouter](https://openrouter.ai)       | Hundreds of models with one key                 |
+| Ollama and LM Studio                      | The ones on [your computer](/docs/local-models) |
+| OpenAI-compatible endpoint                | Any server with `/v1/chat/completions`          |
+
+<Shot
+  src={models}
+  alt="The models section of the settings, with three providers, two local servers and the list of models."
+/>
+
+**Test** checks that a key works. The list of models comes from each provider; turn off the ones you don't use and they leave the picker.
+
+## Pick a model
+
+Each session has its own. Choose it below the prompt, and change it whenever you want: the conversation goes on with the new one.
+
+<Shot src={picker} alt="The menu of models, by provider, with a search box." />
+
+The model for new sessions is in **Settings › Agents**.
+
+## Options of a model
+
+Open them with the arrow beside the model, when it has any:
+
+- **Reasoning**: how hard it thinks before it acts. Higher is slower and costs more.
+- **Context**: when to summarize the older part of a long conversation. **Full** keeps every turn until the window is full.
+
+### Fast mode
+
+**Fast**, beside the model below the prompt, makes it answer sooner, at twice the price. It only shows with the models that have it.
+
+## Context in use
+
+The meter beside the send button shows how much of the context of the model is in use.

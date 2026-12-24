@@ -1,0 +1,44 @@
+export const metadata = {
+  title: "Troubleshooting",
+  description: "What to look at when something does not work.",
+};
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+## There are no models to pick
+
+Add a provider in **Settings › Models**, or start Ollama or LM Studio and choose **Scan local servers**. If the provider is already there, **Test** tells you whether its key works.
+
+## A session stays queued
+
+As many agents are at work as you allow. One that waits for your permission also counts: look at the **Inbox**, or raise **Parallel agents** in **Settings › Agents**.
+
+## The worktree could not be created
+
+The message has what git answered. If you can't fix it, turn off **One worktree per agent** in **Settings › Agents**: agents will work in the folder of the project itself, so run only one at a time in each project.
+
+## The project does not start in a worktree
+
+A worktree does not have the files that git ignores, such as `node_modules` or `.env`. Install or copy them with a [hook that runs when an agent starts](/docs/hooks#prepare-the-files).
+
+## The agent paused, or was interrupted
+
+- **It paused after many steps.** Send any message, such as _"Go on"_.
+- **The reply reached the output limit.** Ask it to continue.
+- **It was interrupted.** The app was closed while it worked. Send a message and it goes on.
+
+## I can't open a pull request
+
+Install the [GitHub CLI](https://cli.github.com) and run `gh auth login` in a terminal.
+
+## An MCP server does not start
+
+- If it runs with `npx`, check that `npx --version` works in a terminal.
+- Look at its keys, and then choose **Restart**.
+- If it asks to sign in in the browser, it [does not work with Cyrano](/docs/mcp-servers#sign-in). Look for one that takes a token.
+
+## Look at the log
+
+It is in the [folder of the log](/docs/install#where-cyrano-keeps-its-files), with a file for each day. It can have paths and commands of yours: read it before you share it.

@@ -1,0 +1,56 @@
+export const metadata = {
+  title: "MCP servers",
+  description: "Give your agents new tools: your issues, your database, a browser and thousands more.",
+};
+
+import plugins from "../_images/plugins.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+[MCP](https://modelcontextprotocol.io) is a common way to give tools to a model. Cyrano works with servers that run on your computer and with servers on the web.
+
+## Install one
+
+Open **Plugins** in the sidebar. The suggested ones are a click away; some ask for a key first.
+
+<Shot src={plugins} alt="The plugins page, with the installed servers and the suggested ones by category." />
+
+| For                 | Suggested servers                                                  |
+| ------------------- | ------------------------------------------------------------------ |
+| Development         | GitHub, Playwright, Chrome DevTools                                |
+| Planning and design | Linear, Notion, Figma                                              |
+| Services            | Sentry, Stripe, Postman                                            |
+| Databases           | Supabase, Neon, MongoDB                                            |
+| Web search          | Exa, Brave Search, Tavily, Perplexity, Firecrawl                   |
+| Documentation       | Context7, DeepWiki, Microsoft Learn, Cloudflare Docs, Hugging Face |
+
+If you look for another one, type its name in the search: after yours, it shows those of the official MCP registry.
+
+<Callout kind="warning">
+  Anyone can publish in the registry. Look at who is behind a server before you install it: it runs with your
+  permissions.
+</Callout>
+
+## Add your own
+
+Choose **Add your own** and give a name and one of these:
+
+- a **command**, for a server that runs on your computer: `npx -y @acme/mcp-server`
+- a **URL**, for one on the web: `https://mcp.acme.com/mcp`
+
+Then add its environment variables or headers. Mark the secret ones, and they go to the keychain of your system.
+
+Many servers of the suggested list run with `npx`, which comes with [Node.js](https://nodejs.org).
+
+## Sign in
+
+Cyrano can't sign in to a server through the browser (OAuth). Use one that takes a key or a token. For a header, the value is usually `Bearer` and the token.
+
+## How agents use them
+
+- A server starts when an agent runs, and its tools are there in every session and every mode.
+- Each call [asks for permission](/docs/permissions). **Always allow** covers one tool of the server, not all of them.
+- Turn a plugin off to keep it without using it. Every tool takes some of the context of the model, so turn off those you don't need.
+- If one fails, **Restart** starts it again.

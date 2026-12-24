@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* The dark theme of the app, value by value (cyrano-desktop, ui/src/styles.css). The only colors
+   are those of the session states, here and in the illustrations. */
+@theme {
+  --color-background: #070707;
+  --color-foreground: #eeeeee;
+  --color-card: #0b0b0b;
+  --color-primary: #ededed;
+  --color-primary-foreground: #060606;
+  --color-hover: #161616;
+  --color-strong: #252525;
+  --color-stem: #3c3c3c;
+  --color-soft: #d7d7d7;
+  --color-subtle: #a0a0a0;
+  --color-faint: #717171;
+  --color-ring: #5e6ad2;
+
+  --color-running: #ededed;
+  --color-permission: #fbbf24;
+  --color-waiting: #60a5fa;
+  --color-done: #4ade80;
+
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* From the largest to the smallest: hero, section, title, lead, and Tailwind’s base and sm. */
+  --text-hero: clamp(2.5rem, 4.6vw, 4.5rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.03em;
+  --text-section: clamp(2rem, 3.4vw, 3rem);
+  --text-section--line-height: 1.08;
+  --text-section--letter-spacing: -0.028em;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.015em;
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+
+  --shadow-window: 0 40px 90px -20px rgb(0 0 0 / 0.9);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--color-background);
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background font-sans text-base text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-4 outline-ring;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-(--page,77.5rem) px-5 sm:px-8;
+}
+
+/* The picture is 860 pixels wide and is only enlarged by whole numbers, so its pixels stay square. */
+@utility moon {
+  /* Size of its pixels, and where the picture starts: a whole number of them from the top. */
+  --cell: 2;
+  --sky: 96;
+  background: center calc(var(--sky) * 1px) / calc(860px * var(--cell)) calc(484px * var(--cell)) no-repeat;
+  @variant lg {
+    --cell: 3;
+    --sky: -39;
+  }
+  @media (width > 2580px) {
+    --cell: 4;
+    --sky: -208;
+  }
+  /* The captures over it are not pixel art. */
+  image-rendering: pixelated;
+  & > :last-child {
+    image-rendering: auto;
+  }
+}
+
+/* A pixel at the corner of the picture. Its shadows are the stars. */
+@utility star {
+  position: absolute;
+  top: calc(var(--sky) * 1px);
+  left: calc(50% - 430px * var(--cell));
+  width: calc(1px * var(--cell));
+  height: calc(1px * var(--cell));
+  @media (prefers-reduced-motion: no-preference) {
+    animation: star ease-in-out infinite alternate;
+  }
+}
+
+/* The bar is transparent over the sky and gains a background on the way down. */
+@utility bar {
+  background: rgb(7 7 7 / 0.85);
+  backdrop-filter: blur(12px);
+  @supports (animation-timeline: scroll()) {
+    animation: bar linear both;
+    animation-timeline: scroll();
+    animation-range: 0 14rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The rose of the logo is a single line: it draws itself on load. */
+  .draw {
+    stroke-dasharray: 1;
+    animation: draw 1.8s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+  .draw:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The answers unfold, where the browser knows how to. */
+  html {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      content-visibility 0.35s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes star {
+  from,
+  15% {
+    opacity: 0;
+  }
+  70%,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bar {
+  from {
+    background: transparent;
+    backdrop-filter: none;
+  }
+}

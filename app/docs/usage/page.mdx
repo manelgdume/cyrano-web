@@ -1,0 +1,33 @@
+export const metadata = {
+  title: "Usage and costs",
+  description: "See what each session, provider and model spends.",
+};
+
+import usage from "../_images/usage.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+It is in **Settings › Usage**, for the last 7 days, the last 30 or everything.
+
+<Shot src={usage} alt="The usage of the last days: the total, and what each provider and model has spent." />
+
+## Where the numbers come from
+
+- If the provider says what a call cost, that is the cost.
+- If not, it comes from the prices on [models.dev](https://models.dev) on the day of the call.
+- If there is no price for a model, the call is shown as **No price** and is not in the total. It is never counted as zero.
+- Local models are free.
+
+It is an estimate: taxes, discounts and free tiers are not included. The invoice of your provider decides.
+
+## What is counted
+
+What a [subagent](/docs/subagents) spends goes to the session that started it. The numbers stay when you rewind or delete a session, because you have already paid for them.
+
+## Spend less
+
+- Use a smaller model for simple tasks. Each session can have its own.
+- Lower the reasoning.
+- Start a new session for a new task. In a long conversation, every call sends all of it again.

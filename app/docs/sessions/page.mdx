@@ -1,0 +1,80 @@
+export const metadata = {
+  title: "Sessions",
+  description: "A session is a conversation with an agent in a project. Each one works in its own copy of the files.",
+};
+
+import inbox from "../_images/inbox.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+## Start one
+
+Press <Shortcut>N</Shortcut>, or the **+** beside a project. The session takes its name from the first line of your first prompt.
+
+To write several lines, use <Keys>Shift Enter</Keys>. While the agent works you can't send another prompt: stop it first if you want to change its course.
+
+## A worktree for each agent
+
+In a git repository, the first prompt of a session creates a worktree: another folder with the files of the repository, on a branch of its own. Two agents can then change the same file without getting in each other's way, or in yours.
+
+- The branch is called `agent/` and the name of the task, such as `agent/webhook-retries-3f9a`.
+- It starts from the branch you have checked out, or from the one you pick below the prompt.
+- The folder is in `worktrees`, inside [the data folder of the app](/docs/install#where-cyrano-keeps-its-files).
+
+<Callout>
+  A worktree has only the files that git knows. What you ignore, such as `node_modules` or `.env`, is not there. A
+  [hook](/docs/hooks#prepare-the-files) that runs when an agent starts can install or copy it.
+</Callout>
+
+The agent works in the folder of the project itself when it has no git, when the repository has no commits yet, or when you turn off **One worktree per agent** in **Settings › Agents**.
+
+## What each state means
+
+| State            | What is happening                                                        |
+| ---------------- | ------------------------------------------------------------------------ |
+| Not started      | It has no prompt yet.                                                    |
+| Queued           | It waits for another agent to finish.                                    |
+| Working          | The agent is at work.                                                    |
+| Needs permission | It wants to do something and [waits for your answer](/docs/permissions). |
+| Waiting for you  | It has replied, asked something or [presented a plan](/docs/modes#plan). |
+| Ready for review | It has finished, and has changed files.                                  |
+| Stopped          | You stopped it, or it could not go on.                                   |
+
+## The inbox
+
+The inbox has the sessions that need you, the most urgent first: requests for permission, then questions, then work to review.
+
+<Shot
+  src={inbox}
+  alt="The inbox with an agent that needs permission, two that wait for an answer and one with work to review."
+/>
+
+## How many work at once
+
+Up to four, and the rest wait in a queue. Change it in **Settings › Agents**, from 1 to 16. [Subagents](/docs/subagents) don't take a place.
+
+## Attach files
+
+Paste them, drop them on the window or use the clip. A prompt takes up to 50 files.
+
+| Kind      | Formats                               | Up to |
+| --------- | ------------------------------------- | ----- |
+| Images    | PNG, JPEG, GIF, WebP                  | 7 MB  |
+| Documents | PDF, Word, Excel, PowerPoint and text | 20 MB |
+| Videos    | MP4, MOV, WebM, AVI, MPEG             | 50 MB |
+
+Office documents and text work with every model, because the app sends what they say as text. Images, PDF and videos depend on the model: the app tells you when the one you chose can't read a file.
+
+## Terminals
+
+<Keys>Ctrl `</Keys>, also on macOS, opens a terminal in the side panel, in the folder where the agent of the session
+works. It is yours: the agent does not see it.
+
+## Archive or delete
+
+Both are in the menu of the session, and both stop its agent first.
+
+- **Archive** takes it out of the list and removes its worktree, unless it has changes you have not committed. The branch stays. The app can't show an archived session again yet.
+- **Delete** removes the conversation and the worktree, **with the changes you have not committed**. The branch stays if it has commits of its own.

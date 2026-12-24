@@ -1,0 +1,56 @@
+export const metadata = {
+  title: "Skills",
+  description:
+    "Instructions that an agent reads when it needs them: how you write tests, how you release, how your design looks.",
+};
+
+import skills from "../_images/skills.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+A skill is a folder with a `SKILL.md`. It is the same format that Claude, Codex and others use, so the ones you have work here too.
+
+<Shot src={skills} alt="The skills in the plugins page, with the installed ones and the suggested ones." />
+
+## Import skills
+
+In **Plugins › Skills**, choose **Add your own**, then **Import from GitHub or a folder**, and give one of these:
+
+- a GitHub repository: `anthropics/skills`
+- a folder in it: `https://github.com/anthropics/skills/tree/main/skills/webapp-testing`
+- any other git address over HTTPS or SSH
+- a folder on your computer
+
+The app shows the skills it finds, and you choose which to install. Each one can have up to 500 files and 20 MB.
+
+<Callout kind="warning">
+  An agent does what a skill says and can run its scripts. Look at who wrote it before you install it.
+</Callout>
+
+**Update** brings the last version from where it came. It replaces your changes to that skill.
+
+## Write one
+
+A `SKILL.md` has a header with its name and when to use it, and then the instructions:
+
+```md
+---
+name: release-notes
+description: Use it to write the notes of a new version
+---
+
+1. List the commits since the last tag.
+2. Group them: new, better and fixed.
+3. Write one line for each, for people who use the app and not for developers.
+```
+
+You can also write it in the app, with **Write it**.
+
+## When the agent reads it
+
+- **When it needs it.** The model knows only the name and the description, and reads the rest when it fits the task. Write a description that says _when_ to use it. You can also ask for it by its name.
+- **Always.** All of it goes in every prompt. Keep it for short rules, since it takes some of the context each time.
+
+Two come with the app: **Conventional commits** and **Tests first**.

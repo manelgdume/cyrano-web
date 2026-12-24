@@ -1,0 +1,66 @@
+export const metadata = {
+  title: "Permissions",
+  description: "Reading never asks. Edits, commands and plugin tools wait for you, unless you say otherwise.",
+};
+
+import permissions from "../_images/permissions.png";
+import permission from "../_images/permission.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+<Shot
+  src={permission}
+  alt="A request for permission to run a command, with the buttons Allow, Always allow and Deny."
+/>
+
+## When agents ask
+
+Choose it in **Settings › Permissions**. It is the same for every project.
+
+|                    | What it does                                                                      |
+| ------------------ | --------------------------------------------------------------------------------- |
+| Always ask         | Every edit, command and plugin tool waits for you, even what is on the allowlist. |
+| Ask unless allowed | Asks for whatever is not on the allowlist. This is how the app starts.            |
+| Never ask          | In agent mode, everything runs without asking.                                    |
+
+<Shot
+  src={permissions}
+  alt="The permissions section of the settings, with the three options and four rules in the allowlist."
+/>
+
+<Callout kind="warning">
+  **Never ask** approves everything, also a command that deletes files outside the project. Use it where nothing can be
+  lost, such as a virtual machine.
+</Callout>
+
+## The allowlist
+
+**Always allow** adds a rule, and that kind of call does not ask again in any project. You can see the rules and remove them in **Settings › Permissions**.
+
+For a command, the rule is the program and its subcommand. If you always allow `pnpm test`:
+
+| Command                 | Runs without asking                   |
+| ----------------------- | ------------------------------------- |
+| `pnpm test`             | Yes                                   |
+| `pnpm test src/cart`    | Yes                                   |
+| `pnpm testing`          | No, it is another command             |
+| `pnpm install`          | No, it is another subcommand          |
+| `pnpm test && git push` | No, there is another command after it |
+| `pnpm test > out.txt`   | No, it writes to a file               |
+
+A command with `;`, `&`, `|`, `<`, `>`, `$`, backticks, brackets or several lines always asks. For any other tool, the rule covers every call to it: always allowing `edit_file` lets agents edit any file of their folder.
+
+## What protects you
+
+- The tools that read and edit files can't leave the folder of the session, not even through a symbolic link.
+- In [ask and plan modes](/docs/modes) those tools can't change anything.
+- A [hook](/docs/hooks) can stop a call before it runs, whatever the permissions say.
+
+## What does not
+
+- **There is no sandbox.** A command you allow can read and change anything you can, also outside the project, and use the network.
+- **A worktree separates changes, not access.** It does not keep an agent away from the rest of the disk.
+- **MCP servers and hooks are programs of others,** and run with your permissions. Install only those you trust.
+- **A model can be misled** by what it reads: a file, a web page or the answer of a tool.

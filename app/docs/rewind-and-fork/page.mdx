@@ -1,0 +1,36 @@
+export const metadata = {
+  title: "Rewind and fork",
+  description: "Go back to an earlier prompt, files included, or start another agent from it.",
+};
+
+import rewind from "../_images/rewind.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+Put the pointer on one of your prompts: two buttons appear below it.
+
+## Rewind
+
+The prompt and everything after it leave the conversation, and the files the agent changed since then go back to how they were. The prompt returns to the box, so you can write it better and send it again.
+
+<Shot src={rewind} alt="The question before a rewind, with the list of files that go back." />
+
+- Files the agent did not touch stay as they are.
+- If you also edited one of those files while the agent was not working, the app warns you before, because those edits are lost.
+- If the agent is working, it is stopped first.
+
+<Callout kind="warning">A rewind can't be undone. If you are not sure, fork.</Callout>
+
+## Fork
+
+It starts another session from that point, with the same conversation, the same files and a branch of its own. The first one stays as it is, so you can try two ways and compare them.
+
+## How it works
+
+Before each prompt, the app saves the files in a checkpoint: a commit under `refs/cyrano/checkpoints/` in your repository. It does not touch your branches, your staged files or your history, and it goes away with the session.
+
+- Files that git ignores are not saved, so they don't go back.
+- Outside a git repository only the conversation goes back.
+- What a command did outside the folder of the session, such as a migration in a database, is not undone.

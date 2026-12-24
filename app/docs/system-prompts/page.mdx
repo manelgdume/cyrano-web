@@ -1,0 +1,40 @@
+export const metadata = {
+  title: "System prompts",
+  description: "Read and change what each mode tells the model before your first word.",
+};
+
+import prompt from "../_images/system-prompt.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+Each [mode](/docs/modes) has its prompt, in **Settings › Agents › Modes**. It is saved as you type and is used from the next prompt you send.
+
+<Shot src={prompt} alt="The prompt of the agent mode, with its variables below." />
+
+**Reset to default** brings back the one of the app.
+
+## Variables
+
+The app fills them in when an agent works:
+
+| Variable          | What it becomes                                                      |
+| ----------------- | -------------------------------------------------------------------- |
+| `{{project}}`     | The name of the project                                              |
+| `{{workdir}}`     | The folder where the agent works                                     |
+| `{{branch}}`      | The branch of the session, or `none` outside git                     |
+| `{{os}}`          | `windows`, `macos` or `linux`                                        |
+| `{{permissions}}` | What needs your approval, with the setting you have                  |
+| `{{skills}}`      | Your [skills](/docs/skills). If you leave it out, they go at the end |
+
+A word between braces that is not in this list stays as you wrote it, and the editor points it out.
+
+## Prompt or skill
+
+A prompt is for every project and every task of that mode. For something that is only true sometimes, such as how to write a migration, a [skill](/docs/skills) is better: the agent reads it only when it needs it.
+
+<Callout>
+  A prompt does not protect you. A model can ignore what it says, but not a [permission](/docs/permissions) or a
+  [hook](/docs/hooks).
+</Callout>

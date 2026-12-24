@@ -1,0 +1,40 @@
+export const metadata = {
+  title: "Tools",
+  description: "What an agent can do on its own, without any plugin.",
+};
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+| Tool           | What it does                                        | Asks |
+| -------------- | --------------------------------------------------- | ---- |
+| `read_file`    | Reads a file, up to 2,000 lines at a time           | No   |
+| `list_dir`     | Lists a folder                                      | No   |
+| `glob`         | Finds files by their name                           | No   |
+| `grep`         | Searches inside the files with a regular expression | No   |
+| `edit_file`    | Changes a part of a file                            | Yes  |
+| `write_file`   | Creates or replaces a file                          | Yes  |
+| `bash`         | Runs a command                                      | Yes  |
+| `spawn_agent`  | Gives a task to a [subagent](/docs/subagents)       | No   |
+| `present_plan` | Shows you a plan, in plan mode                      | No   |
+| `use_skill`    | Reads a [skill](/docs/skills), when you have any    | No   |
+
+_Asks_ is for the setting the app starts with. See [Permissions](/docs/permissions).
+
+## Files
+
+The file tools work only inside the folder of the session. They leave out files larger than 5 MB.
+
+## Commands
+
+`bash` is only a name: it runs PowerShell on Windows, and your own shell on macOS and Linux. A command has two minutes to finish, and the agent can ask for up to ten.
+
+## Plugin tools
+
+The tools of an [MCP server](/docs/mcp-servers) are called `mcp__`, the server and the tool: `mcp__github__list_issues`. You can see every tool that each mode has in **Settings › Agents**.
+
+## Limits
+
+- After 200 steps in one prompt the agent pauses. Send a message and it goes on.
+- From the result of a tool, the model gets up to 30,000 characters.

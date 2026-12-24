@@ -1,0 +1,43 @@
+export const metadata = {
+  title: "Keyboard shortcuts",
+  description: "The keys that save you a trip to the mouse. On macOS, most use ⌘ (Command) instead of Ctrl.",
+};
+
+import search from "../_images/search.png";
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+| What they do                 | Windows and Linux   | macOS               |
+| ---------------------------- | ------------------- | ------------------- |
+| Search sessions and commands | <Keys>Ctrl K</Keys> | <Keys>⌘ K</Keys>    |
+| New agent                    | <Keys>Ctrl N</Keys> | <Keys>⌘ N</Keys>    |
+| New terminal                 | <Keys>Ctrl `</Keys> | <Keys>Ctrl `</Keys> |
+| Show or hide the projects    | <Keys>Ctrl B</Keys> | <Keys>⌘ B</Keys>    |
+| Show or hide the changes     | <Keys>Ctrl J</Keys> | <Keys>⌘ J</Keys>    |
+| Settings                     | <Keys>Ctrl ,</Keys> | <Keys>⌘ ,</Keys>    |
+| This list, in the app        | <Keys>Ctrl /</Keys> | <Keys>⌘ /</Keys>    |
+| Close menus and dialogs      | <Keys>Esc</Keys>    | <Keys>Esc</Keys>    |
+
+## In the box of the prompt
+
+| What they do             | Windows and Linux        | macOS                    |
+| ------------------------ | ------------------------ | ------------------------ |
+| Send                     | <Keys>Enter</Keys>       | <Keys>Enter</Keys>       |
+| New line                 | <Keys>Shift Enter</Keys> | <Keys>Shift Enter</Keys> |
+| Next [mode](/docs/modes) | <Keys>Shift Tab</Keys>   | <Keys>Shift Tab</Keys>   |
+
+## In the changes
+
+| What they do                         | Windows and Linux       | macOS                |
+| ------------------------------------ | ----------------------- | -------------------- |
+| Commit, in the message of the commit | <Keys>Ctrl Enter</Keys> | <Keys>⌘ Enter</Keys> |
+| Save the file you are editing        | <Keys>Ctrl S</Keys>     | <Keys>⌘ S</Keys>     |
+
+## Search
+
+<Shortcut>K</Shortcut> finds a session by its title, and also runs commands: a new agent, a new terminal, plugins or
+settings.
+
+<Shot src={search} alt="The search, with the last sessions and the commands." />

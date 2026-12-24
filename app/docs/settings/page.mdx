@@ -1,0 +1,30 @@
+export const metadata = {
+  title: "Settings",
+  description: "Everything you can change, section by section. They are the same for every project.",
+};
+
+# {metadata.title}
+
+<Lead>{metadata.description}</Lead>
+
+Open them with <Shortcut>,</Shortcut>, or from your name at the bottom of the sidebar.
+
+| Section     | What it has                                                                                     |
+| ----------- | ----------------------------------------------------------------------------------------------- |
+| Profile     | Your name, the theme (dark, light or that of your system) and the language (English or Spanish) |
+| Models      | Your [providers](/docs/models), your local servers and the models in the picker                 |
+| Agents      | How new agents start, and the [prompt and tools of each mode](/docs/system-prompts)             |
+| Permissions | [When agents ask](/docs/permissions), and the allowlist                                         |
+| Usage       | [What you spend](/docs/usage)                                                                   |
+| About       | The version and the license                                                                     |
+
+They stay on your computer.
+
+## How new agents start
+
+| Setting                | At first                | What it does                                                                                  |
+| ---------------------- | ----------------------- | --------------------------------------------------------------------------------------------- |
+| Default model          | The first one available | The model of new sessions                                                                     |
+| Reasoning effort       | High                    | How hard models think. A model that does not have that level uses the closest one             |
+| Parallel agents        | 4                       | How many work at once, from 1 to 16                                                           |
+| One worktree per agent | On                      | Gives each session [its own copy](/docs/sessions#a-worktree-for-each-agent) of the repository |
