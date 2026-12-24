@@ -9,7 +9,7 @@ pnpm build
 ```
 
 - `app/page.tsx`: the landing, section by section.
-- `app/site.ts`: the addresses of the repository and the download.
+- `app/site.ts`: the addresses of the site, the repository and the download.
 - `app/download/route.ts`: what the download buttons open, which is the installer for the system of the visitor.
 - `app/globals.css`: colors (the app's dark theme), type and animations.
 - `app/_components/frame.tsx`: what goes around the page: header and footer.
