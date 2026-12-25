@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /* The dark theme of the app, value by value (cyrano-desktop, ui/src/styles.css). The only colors
-   are those of the session states, here and in the illustrations. */
-@theme {
+   are those of the session states, here and in the illustrations. It is static because the stars
+   take their colors from a style, where Tailwind does not see them. */
+@theme static {
   --color-background: #070707;
   --color-foreground: #eeeeee;
   --color-card: #0b0b0b;
@@ -104,6 +105,17 @@
   }
 }
 
+/* What is under the hero comes up as the page scrolls, where the browser knows how to. `--late` holds back its neighbors. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry var(--late, 0%) cover calc(22% + var(--late, 0%));
+    }
+  }
+}
+
 /* The bar is transparent over the sky and gains a background on the way down. */
 @utility bar {
   background: rgb(7 7 7 / 0.85);
@@ -116,13 +128,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The rose of the logo is a single line: it draws itself on load. */
-  .draw {
+  /* The rose of the logo is a single line: on the landing it draws itself, from the bud out to the circle. */
+  .unwind {
     stroke-dasharray: 1;
-    animation: draw 1.8s cubic-bezier(0.6, 0, 0.2, 1) both;
+    animation: unwind 1s cubic-bezier(0.5, 0, 0.8, 0.7) both;
   }
-  .draw:nth-child(2) {
-    animation-delay: 0.5s;
+  .unwind:first-child {
+    animation-timing-function: cubic-bezier(0.2, 0.3, 0.3, 1);
+    animation-delay: 1s;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -157,12 +170,23 @@
     opacity: 1;
   }
 }
-@keyframes draw {
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+/* From the end of the line to its start. Until it starts, its round end would show as a dot. */
+@keyframes unwind {
   from {
     stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
   }
   to {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: 2;
   }
 }
 @keyframes bar {

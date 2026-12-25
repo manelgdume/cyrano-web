@@ -55,7 +55,7 @@ export function Faq() {
       </h2>
       <div className="border-t border-strong">
         {QUESTIONS.map(({ id, question, answer }, index) => (
-          <details key={question} id={id} open={index === 0} className="group border-b border-strong">
+          <details key={question} id={id} open={index === 0} className="reveal group border-b border-strong">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-title font-medium transition-colors hover:text-white [&::-webkit-details-marker]:hidden">
               {question}
               <svg

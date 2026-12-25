@@ -18,7 +18,7 @@ import { DOWNLOAD_URL, REPO_URL } from "./site";
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header animated />
       <main>
         <Hero />
         <Features />
@@ -100,7 +100,7 @@ function Links() {
 function CallToAction() {
   return (
     <Landscape id="download" picture={moonAtDusk} className="h-[calc((var(--sky)+334*var(--cell))*1px)]">
-      <div className="px-5 pt-28 text-center sm:px-8 lg:pt-32">
+      <div className="reveal px-5 pt-28 text-center sm:px-8 lg:pt-32">
         <h2 className="text-hero font-medium">
           Hand over the pen. <br className="sm:hidden" />
           Keep the signature.
@@ -116,7 +116,7 @@ function CallToAction() {
 function Features() {
   return (
     <section id="how" className="page pt-28 lg:pt-40">
-      <h2 className="text-center text-section font-medium">Send them far. Keep them close.</h2>
+      <h2 className="reveal text-center text-section font-medium">Send them far. Keep them close.</h2>
       <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-16">
         {/* The rose, which is also the logo. */}
         <Feature
@@ -163,11 +163,14 @@ function Features() {
 /** Its picture is wider than any panel: what matters is in the 150 pixels of the middle. */
 function Feature({ id, title, text, picture }: { id?: string; title: string; text: string; picture: StaticImageData }) {
   return (
-    <article id={id}>
+    <article
+      id={id}
+      className="group reveal max-lg:sm:even:[--late:8%] lg:nth-[3n]:[--late:14%] lg:nth-[3n+2]:[--late:7%]"
+    >
       <div
         aria-hidden
         style={{ backgroundImage: `url(${picture.src})` }}
-        className="h-72 rounded-2xl border border-strong bg-[length:640px] bg-center bg-no-repeat [image-rendering:pixelated]"
+        className="h-72 rounded-2xl border border-strong transition-colors duration-300 group-hover:border-stem bg-[length:640px] bg-center bg-no-repeat [image-rendering:pixelated]"
       />
       <h3 className="mt-5 text-title font-medium">{title}</h3>
       <p className="mt-2 max-w-md text-subtle">{text}</p>

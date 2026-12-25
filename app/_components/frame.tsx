@@ -3,28 +3,18 @@ import type { ReactNode } from "react";
 import { DOWNLOAD_URL, REPO_URL } from "../site";
 import { Logo } from "./logo";
 
-export function Header() {
+/** Its logo only draws itself on the landing. */
+export function Header({ animated = false }: { animated?: boolean }) {
   return (
     <header className="bar fixed inset-x-0 top-0 z-10">
       <div className="page flex h-16 items-center gap-5 md:gap-8">
         <Link href="/" className="flex items-center gap-2.5 text-lg font-medium">
-          <Logo animated className="size-6" />
-          Cyrano
+          <Logo animated={animated} className="size-6" />
+          <span className="max-[22.5rem]:sr-only">Cyrano</span>
         </Link>
-        <nav aria-label="Main" className="ml-auto flex gap-7 text-[0.9375rem]">
-          <NavLink href="/#how" className="max-md:hidden">
-            How it works
-          </NavLink>
-          <NavLink href="/#models" className="max-md:hidden">
-            Models
-          </NavLink>
-          <NavLink href="/#faq" className="max-md:hidden">
-            FAQ
-          </NavLink>
+        <nav aria-label="Main" className="ml-auto flex gap-4 text-[0.9375rem] sm:gap-7">
+          <NavLink href={REPO_URL}>GitHub</NavLink>
           <NavLink href="/docs">Docs</NavLink>
-          <NavLink href={REPO_URL} className="max-md:hidden">
-            GitHub
-          </NavLink>
         </nav>
         <a
           href={DOWNLOAD_URL}
@@ -37,9 +27,9 @@ export function Header() {
   );
 }
 
-function NavLink({ href, className = "", children }: { href: string; className?: string; children: ReactNode }) {
+function NavLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className={`text-soft transition-colors hover:text-foreground ${className}`}>
+    <Link href={href} className="text-soft transition-colors hover:text-foreground">
       {children}
     </Link>
   );
