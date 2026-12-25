@@ -12,7 +12,7 @@ export function Sidebar({ groups }: { groups: DocsGroup[] }) {
   const [open, setOpen] = useState(false);
   const current = groups.flatMap((group) => group.pages).find((page) => page.href === path);
   return (
-    <aside className="sticky top-16 z-[5] max-lg:-mx-5 max-lg:border-b max-lg:border-strong max-lg:bg-background max-lg:px-5 sm:max-lg:-mx-8 sm:max-lg:px-8 lg:h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:pt-10 lg:pb-12 lg:[scrollbar-width:thin]">
+    <aside className="scroller-quiet sticky top-16 z-[5] max-lg:-mx-5 max-lg:border-b max-lg:border-strong max-lg:bg-background max-lg:px-5 sm:max-lg:-mx-8 sm:max-lg:px-8 lg:h-[calc(100dvh-4rem)] lg:overflow-y-auto lg:pt-10 lg:pr-2 lg:pb-4">
       <div className="flex items-center justify-between gap-4 max-lg:h-13">
         <button
           type="button"
@@ -35,7 +35,7 @@ export function Sidebar({ groups }: { groups: DocsGroup[] }) {
       <nav
         id="docs-pages"
         aria-label="Docs"
-        className={`max-lg:max-h-[calc(100dvh-7.25rem)] max-lg:overflow-y-auto max-lg:pt-2 max-lg:pb-8 lg:mt-8 ${open ? "" : "max-lg:hidden"}`}
+        className={`scroller-quiet max-lg:max-h-[calc(100dvh-7.25rem)] max-lg:overflow-y-auto max-lg:pt-2 max-lg:pb-8 lg:mt-8 ${open ? "" : "max-lg:hidden"}`}
       >
         {groups.map(({ title, pages }) => (
           <div key={title} className="mt-7 first:mt-0">

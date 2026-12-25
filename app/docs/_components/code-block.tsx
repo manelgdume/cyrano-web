@@ -16,7 +16,7 @@ export function CodeBlock(props: ComponentProps<"pre">) {
       <pre
         ref={code}
         tabIndex={0}
-        className="overflow-x-auto rounded-xl border border-strong bg-card py-4 pr-20 pl-5 font-mono text-[0.8125rem] leading-relaxed text-soft"
+        className="scroller overflow-x-auto rounded-xl border border-strong bg-card py-4 pr-20 pl-5 font-mono text-[0.8125rem] leading-relaxed text-soft"
         {...props}
       />
       <button

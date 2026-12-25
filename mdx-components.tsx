@@ -63,7 +63,7 @@ const components = {
     </code>
   ),
   table: ({ children }) => (
-    <div tabIndex={0} role="group" aria-label="Table" className="mt-6 overflow-x-auto">
+    <div tabIndex={0} role="group" aria-label="Table" className="scroller mt-6 overflow-x-auto">
       <table className="w-full border-collapse text-left text-[0.9375rem]">{children}</table>
     </div>
   ),

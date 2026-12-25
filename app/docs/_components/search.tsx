@@ -98,7 +98,7 @@ export function Search() {
             className="h-14 min-w-0 flex-1 bg-transparent outline-none placeholder:text-faint"
           />
         </div>
-        <ul id="docs-found" role="listbox" aria-label="Results" className="max-h-[56dvh] overflow-y-auto">
+        <ul id="docs-found" role="listbox" aria-label="Results" className="scroller max-h-[56dvh] overflow-y-auto">
           {found.map((entry, index) => (
             <li
               key={entry.href}

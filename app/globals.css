@@ -47,6 +47,7 @@
     scroll-padding-top: 5rem;
     background: var(--color-background);
     color-scheme: dark;
+    --thumb: var(--color-stem);
   }
   body {
     @apply bg-background font-sans text-base text-foreground antialiased;
@@ -70,6 +71,53 @@
 
 @utility page {
   @apply mx-auto w-full max-w-(--page,77.5rem) px-5 sm:px-8;
+}
+
+/* What scrolls inside the page. Its bar lights up under the pointer. */
+@utility scroller {
+  --thumb: var(--color-strong);
+  &:hover,
+  &:focus-visible {
+    --thumb: var(--color-faint);
+  }
+}
+
+/* The same for the menus, whose bar is only there while they are used. The search opens inside one of them, and
+   using it does not count. */
+@utility scroller-quiet {
+  --thumb: transparent;
+  &:is(:hover, :has(a:focus-visible)):not(:has(dialog[open])) {
+    --thumb: var(--color-faint);
+  }
+}
+
+/* Thin bars without a track or arrows. Touch screens keep theirs, which take no room. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 5px;
+    background: var(--thumb) content-box;
+  }
+  /* Clear of the round corners of the code. */
+  ::-webkit-scrollbar-track:horizontal {
+    margin-inline: 0.75rem;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  /* Firefox */
+  @supports not selector(::-webkit-scrollbar) {
+    html,
+    .scroller,
+    .scroller-quiet {
+      scrollbar-width: thin;
+      scrollbar-color: var(--thumb) transparent;
+    }
+  }
 }
 
 /* The picture is 860 pixels wide and is only enlarged by whole numbers, so its pixels stay square. */
