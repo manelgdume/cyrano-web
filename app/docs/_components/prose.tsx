@@ -49,8 +49,8 @@ export function Shot({ src, alt, children }: { src: StaticImageData; alt: string
         <Image
           src={src}
           alt={alt}
-          quality={90}
-          sizes={`(min-width: 832px) min(46rem, ${src.width / 2}px), calc(100vw - 2.5rem)`}
+          // Already encoded by `pnpm captures`.
+          unoptimized
           style={{ maxWidth: `min(100%, ${src.width / 2}px)` }}
           className="mx-auto h-auto w-full rounded-xl outline outline-strong"
         />
