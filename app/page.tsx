@@ -13,11 +13,33 @@ import roses from "./_images/roses.png";
 import seal from "./_images/seal.png";
 import sword from "./_images/sword.png";
 import voyage from "./_images/voyage.png";
-import { DOWNLOAD_URL, REPO_URL } from "./site";
+import { DESCRIPTION, DOWNLOAD_URL, REPO_URL, SITE_URL } from "./site";
+
+/** What search engines read to know what Cyrano is. */
+const ABOUT = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "Cyrano", url: SITE_URL },
+    {
+      "@type": "SoftwareApplication",
+      name: "Cyrano",
+      description: DESCRIPTION,
+      url: SITE_URL,
+      image: `${SITE_URL}/opengraph-image.png`,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Windows, macOS, Linux",
+      downloadUrl: `${REPO_URL}/releases/latest`,
+      license: `${REPO_URL}/blob/main/LICENSE`,
+      sameAs: REPO_URL,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ABOUT) }} />
       <Header animated />
       <main>
         <Hero />

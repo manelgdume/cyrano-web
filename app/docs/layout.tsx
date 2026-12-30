@@ -1,13 +1,8 @@
-import type { Metadata } from "next";
 import { Footer, Header } from "../_components/frame";
 import { Contents } from "./_components/contents";
 import { Pager } from "./_components/pager";
 import { Sidebar } from "./_components/sidebar";
 import { listGroups } from "./_lib/pages";
-
-export const metadata: Metadata = {
-  title: { template: "%s · Cyrano docs", default: "Cyrano docs" },
-};
 
 export default function DocsLayout({ children }: LayoutProps<"/docs">) {
   const groups = listGroups();

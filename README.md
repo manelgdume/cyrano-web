@@ -12,6 +12,7 @@ pnpm captures  # after changing a capture
 - `app/page.tsx`: the landing, section by section.
 - `app/site.ts`: the addresses of the site, the repository and the download.
 - `app/download/route.ts`: what the download buttons open, which is the installer for the system of the visitor.
+- `app/layout.tsx`: what search engines and the previews of links say, with `app/opengraph-image.png` as the picture. `app/sitemap.ts` lists the pages.
 - `app/globals.css`: colors (the app's dark theme), type and animations.
 - `app/_components/frame.tsx`: what goes around the page: header and footer.
 - `app/_components/stars.tsx`: the stars over the Moon, which turn on and off.
